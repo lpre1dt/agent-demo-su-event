@@ -1,0 +1,7 @@
+{
+  "xsappname": "joule-code-agent",
+  "tenant-mode": "dedicated",
+  "description": "SAP Sales Agent — XSUAA Security Descriptor",
+  "scopes": [],
+  "role-templates": []
+}

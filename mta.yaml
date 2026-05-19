@@ -1,0 +1,42 @@
+_schema-version: '3.3'
+ID: joule-code-agent
+version: 1.0.0
+description: SAP Sales AI Agent — Gemini + LangGraph + A2A Protocol
+
+modules:
+
+  # ── CAP Node.js Backend ──────────────────────────────────────────────────
+  - name: joule-code-agent-srv
+    type: nodejs
+    path: .
+    parameters:
+      memory: 512M
+      disk-quota: 2048M
+    properties:
+      NODE_ENV: production
+      CDS_TYPESCRIPT: "true"
+      # Set GEMINI_API_KEY and GEMINI_MODEL via:
+      #   cf set-env joule-code-agent-srv GEMINI_API_KEY <your-key>
+      #   cf set-env joule-code-agent-srv GEMINI_MODEL gemini-1.5-flash
+    build-parameters:
+      builder: npm
+      ignore:
+        - .env
+        - .env.*
+        - app/
+        - joule/
+        - "*.sqlite"
+        - "*.db"
+        - node_modules/@types/
+        - node_modules/@cap-js/cds-types/
+    requires:
+      - name: joule-code-agent-xsuaa
+
+resources:
+
+  - name: joule-code-agent-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
